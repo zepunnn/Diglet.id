@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   addDoc,
@@ -295,6 +296,8 @@ function DigletAppContent() {
     }
   };
 
+  const isAuthenticated = Boolean(firebaseUser && profile);
+
   if (!authReady || (firebaseUser && (profileLoading || !profile))) {
     return (
       <div className="sky-canvas flex min-h-screen items-center justify-center p-6">
@@ -313,17 +316,8 @@ function DigletAppContent() {
     );
   }
 
-  if (!firebaseUser || !profile) {
-    return (
-      <>
-        <AuthScreen />
-        <OfflineIndicator />
-      </>
-    );
-  }
-
-  return (
-    <>
+  const protectedDashboardElement =
+    isAuthenticated && profile ? (
       <Dashboard
         profile={profile}
         transactions={transactions}
@@ -336,6 +330,27 @@ function DigletAppContent() {
         onSaveSummary={handleSaveSummary}
         onDeleteSummary={handleDeleteSummary}
       />
+    ) : (
+      <Navigate to="/" replace />
+    );
+
+  return (
+    <>
+      <Routes>
+        <Route
+          path="/"
+          element={isAuthenticated ? <Navigate to="/home" replace /> : <AuthScreen />}
+        />
+        <Route path="/home" element={protectedDashboardElement} />
+        <Route path="/transaksi" element={protectedDashboardElement} />
+        <Route path="/financial-freedom" element={protectedDashboardElement} />
+        <Route path="/analisa-ai" element={protectedDashboardElement} />
+        <Route path="/unduh-laporan" element={protectedDashboardElement} />
+        <Route
+          path="*"
+          element={<Navigate to={isAuthenticated ? '/home' : '/'} replace />}
+        />
+      </Routes>
       <OfflineIndicator />
     </>
   );
@@ -344,7 +359,9 @@ function DigletAppContent() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <DigletAppContent />
+      <BrowserRouter>
+        <DigletAppContent />
+      </BrowserRouter>
     </ErrorBoundary>
   );
 }

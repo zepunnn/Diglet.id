@@ -95,61 +95,86 @@ Aturan Output:
 - Jangan mengarang angka yang tidak ada di data.
 `;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: prompt,
-      config: {
-        systemInstruction:
-          'Kamu adalah Diglet Advisor, analis keuangan pribadi berbahasa Indonesia yang santai, hangat, ringkas, dan akurat pada angka.',
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            headline: {
-              type: Type.STRING,
-              description:
-                'Judul singkat 1 kalimat (maks 120 karakter) yang merangkum kondisi arus kas periode ini.',
-            },
-            summaryText: {
-              type: Type.STRING,
-              description:
-                'Ringkasan naratif 2-3 kalimat mengenai arus kas masuk, keluar, dan kesehatan dompet.',
-            },
-            topInsight: {
-              type: Type.STRING,
-              description:
-                'Analisa tajam mengenai sumber pemasukan terbesar dan pos pengeluaran paling dominan beserta detail catatan user.',
-            },
-            ffAdvice: {
-              type: Type.STRING,
-              description:
-                'Evaluasi khusus kesesuaian pengeluaran dengan metode Financial Freedom yang dipilih user dan langkah penyesuaiannya.',
-            },
-            savingTip: {
-              type: Type.STRING,
-              description:
-                '1 tips praktis yang santai dan realistis untuk periode berikutnya.',
-            },
-            futureRoadmap: {
-              type: Type.STRING,
-              description:
-                'Rencana strategis 3-4 poin konkret (pisahkan dengan baris baru) untuk mencapai Financial Freedom secara bertahap dan saran perbaikan bulan depan berdasarkan angka aktual user.',
-            },
+    const config = {
+      systemInstruction:
+        'Kamu adalah Diglet Advisor, analis keuangan pribadi berbahasa Indonesia yang santai, hangat, ringkas, dan akurat pada angka.',
+      responseMimeType: 'application/json',
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          headline: {
+            type: Type.STRING,
+            description:
+              'Judul singkat 1 kalimat (maks 120 karakter) yang merangkum kondisi arus kas periode ini.',
           },
-          required: [
-            'headline',
-            'summaryText',
-            'topInsight',
-            'ffAdvice',
-            'savingTip',
-            'futureRoadmap',
-          ],
+          summaryText: {
+            type: Type.STRING,
+            description:
+              'Ringkasan naratif 2-3 kalimat mengenai arus kas masuk, keluar, dan kesehatan dompet.',
+          },
+          topInsight: {
+            type: Type.STRING,
+            description:
+              'Analisa tajam mengenai sumber pemasukan terbesar dan pos pengeluaran paling dominan beserta detail catatan user.',
+          },
+          ffAdvice: {
+            type: Type.STRING,
+            description:
+              'Evaluasi khusus kesesuaian pengeluaran dengan metode Financial Freedom yang dipilih user dan langkah penyesuaiannya.',
+          },
+          savingTip: {
+            type: Type.STRING,
+            description:
+              '1 tips praktis yang santai dan realistis untuk periode berikutnya.',
+          },
+          futureRoadmap: {
+            type: Type.STRING,
+            description:
+              'Rencana strategis 3-4 poin konkret (pisahkan dengan baris baru) untuk mencapai Financial Freedom secara bertahap dan saran perbaikan bulan depan berdasarkan angka aktual user.',
+          },
         },
+        required: [
+          'headline',
+          'summaryText',
+          'topInsight',
+          'ffAdvice',
+          'savingTip',
+          'futureRoadmap',
+        ],
       },
-    });
+    };
 
-    const rawText = (response.text || '').trim();
+    const modelsToTry = ['gemini-4-hydrogen', 'gemini-4-hydrogen', 'gemini-3.1-flash-lite'];
+    let response;
+    let lastError: unknown;
+
+    for (let i = 0; i < modelsToTry.length; i++) {
+      try {
+        response = await ai.models.generateContent({
+          model: modelsToTry[i],
+          contents: prompt,
+          config,
+        });
+        break;
+      } catch (err) {
+        lastError = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        const isTransient =
+          msg.includes('503') ||
+          msg.includes('UNAVAILABLE') ||
+          msg.includes('429') ||
+          msg.toLowerCase().includes('high demand') ||
+          msg.toLowerCase().includes('overloaded');
+        if (!isTransient || i === modelsToTry.length - 1) {
+          throw err;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 650));
+      }
+    }
+
+    const rawText = (response?.text || '').trim();
     if (!rawText) {
+      if (lastError) throw lastError;
       res.status(502).json({ error: 'Respon AI kosong, silakan coba lagi.' });
       return;
     }
@@ -157,9 +182,29 @@ Aturan Output:
     const parsed = JSON.parse(rawText);
     res.status(200).json(parsed);
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Gagal menghasilkan rangkuman AI.';
-    console.error('Error in /api/ai/summary:', message);
-    const status = message.includes('GEMINI_API_KEY') ? 500 : 502;
-    res.status(status).json({ error: message });
+    const rawMessage = err instanceof Error ? err.message : 'Gagal menghasilkan rangkuman AI.';
+    console.error('Error in /api/ai/summary:', rawMessage);
+
+    let friendlyMessage = rawMessage;
+    let status = 502;
+
+    if (rawMessage.includes('GEMINI_API_KEY')) {
+      status = 500;
+      friendlyMessage = 'GEMINI_API_KEY belum terkonfigurasi di server.';
+    } else if (
+      rawMessage.includes('503') ||
+      rawMessage.includes('UNAVAILABLE') ||
+      rawMessage.toLowerCase().includes('high demand')
+    ) {
+      status = 503;
+      friendlyMessage =
+        'Server AI sedang mengalami lonjakan trafik sementara (503). Tunggu beberapa detik lalu klik coba lagi.';
+    } else if (rawMessage.includes('429') || rawMessage.includes('RESOURCE_EXHAUSTED')) {
+      status = 429;
+      friendlyMessage =
+        'Batas permintaan AI sementara tercapai (429). Silakan tunggu sebentar lalu coba lagi.';
+    }
+
+    res.status(status).json({ error: friendlyMessage });
   }
 }

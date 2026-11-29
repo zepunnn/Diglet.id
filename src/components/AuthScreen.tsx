@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { signInWithPopup } from 'firebase/auth';
 import { AlertCircle, ShieldCheck } from 'lucide-react';
 import { auth, googleProvider } from '../lib/firebase';
@@ -8,6 +8,10 @@ import { SiteFooter } from './SiteFooter';
 export const AuthScreen: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    document.title = 'diglet.id — Digital Wallet';
+  }, []);
 
   const mapGoogleAuthError = (code: string): string => {
     switch (code) {
