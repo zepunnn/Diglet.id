@@ -113,7 +113,7 @@ diglet.id/
 
 ### 1. Clone Repository & Install Dependensi
 ```bash
-git clone https://github.com/USERNAME/diglet-id.git
+git clone https://github.com/zepunnn/Diglet.id.git
 cd diglet-id
 npm install
 ```
