@@ -1,0 +1,6 @@
+{
+  "name": "diglet.id — Digital Wallet",
+  "description": "Aplikasi pencatatan keuangan pribadi bernuansa langit cerah dengan alokasi Financial Freedom, grafik interaktif, dan rangkuman AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

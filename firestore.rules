@@ -1,0 +1,187 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function userDocExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isValidPercentage(val) {
+      return (val is int || val is float) && val >= 0 && val <= 100;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'username', 'email', 'authProvider', 'ffMethodId',
+          'customNeedsPct', 'customWantsPct', 'customCharityPct',
+          'customInvestPct', 'customEmergencyPct', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'username', 'email', 'authProvider', 'ffMethodId',
+          'customNeedsPct', 'customWantsPct', 'customCharityPct',
+          'customInvestPct', 'customEmergencyPct', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.username is string && data.username.size() >= 2 && data.username.size() <= 40
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.authProvider is string && data.authProvider.size() <= 16
+        && data.authProvider in ['google', 'password']
+        && data.ffMethodId is string && data.ffMethodId.size() <= 32
+        && data.ffMethodId in ['70-10-10-10', '50-30-20', '60-20-10-10', '50-20-20-10', '40-30-20-10', 'custom']
+        && isValidPercentage(data.customNeedsPct)
+        && isValidPercentage(data.customWantsPct)
+        && isValidPercentage(data.customCharityPct)
+        && isValidPercentage(data.customInvestPct)
+        && isValidPercentage(data.customEmergencyPct)
+        && (data.customNeedsPct + data.customWantsPct + data.customCharityPct + data.customInvestPct + data.customEmergencyPct) == 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'type', 'amount', 'category', 'note', 'date', 'ffBucket', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'type', 'amount', 'category', 'note', 'date', 'ffBucket', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid
+        && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.type is string && data.type.size() <= 16 && data.type in ['income', 'expense']
+        && (data.amount is int || data.amount is float) && data.amount > 0 && data.amount <= 100000000000
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 50
+        && data.note is string && data.note.size() >= 1 && data.note.size() <= 200
+        && data.date is string && data.date.size() == 10 && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.ffBucket is string && data.ffBucket.size() <= 20
+        && data.ffBucket in ['needs', 'wants', 'charity', 'invest', 'emergency', 'income']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAiSummary(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'periodLabel', 'headline', 'summaryText', 'topInsight',
+          'ffAdvice', 'savingTip', 'futureRoadmap', 'totalIncome', 'totalExpense', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'periodLabel', 'headline', 'summaryText', 'topInsight',
+          'ffAdvice', 'savingTip', 'futureRoadmap', 'totalIncome', 'totalExpense', 'createdAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId == request.auth.uid
+        && data.userId.size() >= 1 && data.userId.size() <= 128
+        && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.periodLabel is string && data.periodLabel.size() >= 1 && data.periodLabel.size() <= 60
+        && data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 200
+        && data.summaryText is string && data.summaryText.size() >= 1 && data.summaryText.size() <= 3000
+        && data.topInsight is string && data.topInsight.size() >= 1 && data.topInsight.size() <= 1000
+        && data.ffAdvice is string && data.ffAdvice.size() >= 1 && data.ffAdvice.size() <= 1000
+        && data.savingTip is string && data.savingTip.size() >= 1 && data.savingTip.size() <= 1000
+        && data.futureRoadmap is string && data.futureRoadmap.size() >= 1 && data.futureRoadmap.size() <= 2500
+        && (data.totalIncome is int || data.totalIncome is float) && data.totalIncome >= 0 && data.totalIncome <= 1000000000000
+        && (data.totalExpense is int || data.totalExpense is float) && data.totalExpense >= 0 && data.totalExpense <= 1000000000000
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} (PII Isolated, Owner-Only) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().authProvider == existing().authProvider
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['username', 'email', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'ffMethodId', 'customNeedsPct', 'customWantsPct',
+            'customCharityPct', 'customInvestPct', 'customEmergencyPct', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // --- Subcollection: /users/{userId}/transactions/{transactionId} ---
+      match /transactions/{transactionId} {
+        allow get: if isValidId(userId) && isValidId(transactionId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && isValidTransaction(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userDocExists(userId);
+
+        allow update: if isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && isValidTransaction(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'type', 'amount', 'category', 'note', 'date', 'ffBucket', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isValidId(transactionId) && isOwner(userId);
+      }
+
+      // --- Subcollection: /users/{userId}/aiSummaries/{summaryId} ---
+      match /aiSummaries/{summaryId} {
+        allow get: if isValidId(userId) && isValidId(summaryId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(summaryId)
+          && isOwner(userId)
+          && isValidAiSummary(incoming(), userId)
+          && incoming().createdAt == request.time
+          && userDocExists(userId);
+
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(summaryId) && isOwner(userId);
+      }
+    }
+  }
+}

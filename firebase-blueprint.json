@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal profile and Financial Freedom allocation preferences for a diglet.id user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the owner document ID."
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Display username chosen by the user."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "User email address."
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google", "password"],
+          "maxLength": 16,
+          "description": "Authentication provider used at account creation."
+        },
+        "ffMethodId": {
+          "type": "string",
+          "enum": ["70-10-10-10", "50-30-20", "60-20-10-10", "50-20-20-10", "40-30-20-10", "custom"],
+          "maxLength": 32,
+          "description": "Selected Financial Freedom allocation method identifier."
+        },
+        "customNeedsPct": {
+          "type": "number",
+          "description": "Custom Financial Freedom percentage for essential needs (0-100)."
+        },
+        "customWantsPct": {
+          "type": "number",
+          "description": "Custom Financial Freedom percentage for lifestyle/wants (0-100)."
+        },
+        "customCharityPct": {
+          "type": "number",
+          "description": "Custom Financial Freedom percentage for charity/sedekah (0-100)."
+        },
+        "customInvestPct": {
+          "type": "number",
+          "description": "Custom Financial Freedom percentage for investments (0-100)."
+        },
+        "customEmergencyPct": {
+          "type": "number",
+          "description": "Custom Financial Freedom percentage for emergency fund (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "email",
+        "authProvider",
+        "ffMethodId",
+        "customNeedsPct",
+        "customWantsPct",
+        "customCharityPct",
+        "customInvestPct",
+        "customEmergencyPct",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A personal income or expense entry with category and manual detail note.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"],
+          "maxLength": 16,
+          "description": "Transaction direction."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Positive monetary amount in IDR."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Income source or expense category."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Manual detail description (e.g., makan siang, wifi, hobi)."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Transaction date in YYYY-MM-DD format."
+        },
+        "ffBucket": {
+          "type": "string",
+          "enum": ["needs", "wants", "charity", "invest", "emergency", "income"],
+          "maxLength": 20,
+          "description": "Financial Freedom bucket mapped to this transaction."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp at last update."
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "amount",
+        "category",
+        "note",
+        "date",
+        "ffBucket",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiSummary": {
+      "title": "AiSummary",
+      "description": "Saved Gemini AI financial insight summary for a user's selected period.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "periodLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Human-readable period label."
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Short AI insight headline."
+        },
+        "summaryText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000,
+          "description": "Main narrative financial summary."
+        },
+        "topInsight": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Key finding on largest income/expense drivers."
+        },
+        "ffAdvice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Actionable advice tailored to chosen Financial Freedom method."
+        },
+        "savingTip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Practical chill saving tip."
+        },
+        "futureRoadmap": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500,
+          "description": "Step-by-step AI recommendations for achieving Financial Freedom and future planning."
+        },
+        "totalIncome": {
+          "type": "number",
+          "description": "Total income snapshot at summary generation."
+        },
+        "totalExpense": {
+          "type": "number",
+          "description": "Total expense snapshot at summary generation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when summary was saved."
+        }
+      },
+      "required": [
+        "userId",
+        "periodLabel",
+        "headline",
+        "summaryText",
+        "topInsight",
+        "ffAdvice",
+        "savingTip",
+        "futureRoadmap",
+        "totalIncome",
+        "totalExpense",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and Financial Freedom configuration."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/Transaction"
+      },
+      "description": "User's personal income and expense records."
+    },
+    "/users/{userId}/aiSummaries/{summaryId}": {
+      "schema": {
+        "$ref": "#/entities/AiSummary"
+      },
+      "description": "Persisted AI financial summaries for the user."
+    }
+  }
+}

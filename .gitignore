@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+.env*
+!.env.example
+*firebase-adminsdk*.json
+serviceAccountKey.json
+.aistudio/
+public/assets/aistudio/
