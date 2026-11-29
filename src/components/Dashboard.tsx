@@ -41,6 +41,7 @@ import { AiSummaryView } from './AiSummaryView';
 import { ExportReportsView } from './ExportReportsView';
 import { TransactionModal } from './TransactionModal';
 import { PWAInstallButton } from './PWAInstallButton';
+import { SiteFooter } from './SiteFooter';
 
 type ActiveTab = 'overview' | 'transactions' | 'freedom' | 'ai' | 'export';
 type PeriodFilter = 'this-month' | 'last-month' | 'all';
@@ -269,7 +270,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={openNewTransaction}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-sky-600 whitespace-nowrap shrink-0 cursor-pointer sm:px-4 sm:text-sm"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-sky-600 whitespace-nowrap shrink-0 cursor-pointer sm:px-4 sm:text-sm"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Catat</span>
@@ -289,11 +290,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => setAccountMenuOpen((o) => !o)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-100 bg-sky-50/70 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-sky-100/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-sky-100 bg-sky-50/70 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-sky-100/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
               aria-expanded={accountMenuOpen}
               aria-label="Menu akun"
             >
-              <span className="max-w-[78px] truncate sm:max-w-[110px]">{profile.username}</span>
+              <span className="max-w-19.5 truncate sm:max-w-27.5">{profile.username}</span>
               <ChevronDown className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" aria-hidden="true" />
             </button>
 
@@ -315,7 +316,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <button
                       type="button"
                       onClick={onToggleTheme}
-                      className="flex min-h-[40px] w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-sky-50 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                      className="flex min-h-10 w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-sky-50 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         {isDark ? (
@@ -338,7 +339,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         setAccountMenuOpen(false);
                         void signOut(auth);
                       }}
-                      className="flex min-h-[40px] w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/60 cursor-pointer"
+                      className="flex min-h-10 w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/60 cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" aria-hidden="true" />
                       <span>Keluar Akun</span>
@@ -381,7 +382,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   key={opt.id}
                   type="button"
                   onClick={() => setPeriod(opt.id)}
-                  className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     period === opt.id
                       ? 'bg-sky-500 text-white'
                       : 'text-slate-600 hover:bg-sky-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
@@ -576,7 +577,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Cari catatan (wifi, makan...)"
-                    className="min-h-[40px] w-full rounded-xl border border-slate-200 bg-sky-50/30 pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:bg-slate-800"
+                    className="min-h-10 w-full rounded-xl border border-slate-200 bg-sky-50/30 pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:bg-slate-800"
                   />
                 </div>
 
@@ -584,7 +585,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value as 'all' | TransactionType)}
                   aria-label="Filter tipe transaksi"
-                  className="min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-sky-500"
+                  className="min-h-10 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-sky-500"
                 >
                   <option value="all">Semua Tipe</option>
                   <option value="income">Pemasukan</option>
@@ -595,7 +596,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
                   aria-label="Filter kategori"
-                  className="min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-sky-500"
+                  className="min-h-10 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:focus:border-sky-500"
                 >
                   <option value="all">Semua Kategori</option>
                   {availableCategories.map((cat) => (
@@ -608,7 +609,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('export')}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300 dark:hover:bg-slate-700 whitespace-nowrap cursor-pointer"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-800 hover:bg-sky-100 dark:border-slate-700 dark:bg-slate-800 dark:text-sky-300 dark:hover:bg-slate-700 whitespace-nowrap cursor-pointer"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Unduh Laporan</span>
@@ -627,7 +628,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={openNewTransaction}
-                  className="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-sky-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-600 cursor-pointer"
+                  className="mt-4 inline-flex min-h-10.5 items-center gap-2 rounded-xl bg-sky-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-600 cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Tambah Catatan</span>
@@ -748,6 +749,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
         )}
       </main>
 
+      <SiteFooter compact />
+
       {/* Mobile Fixed Bottom Navigation (Ergonomic Thumb Zone <= 64px) */}
       <nav
         aria-label="Navigasi seluler"
@@ -761,7 +764,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
+                className={`flex min-h-11 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? 'text-sky-600 dark:text-sky-400'
                     : 'text-slate-500 dark:text-slate-400'

@@ -3,6 +3,7 @@ import { signInWithPopup } from 'firebase/auth';
 import { AlertCircle, ShieldCheck } from 'lucide-react';
 import { auth, googleProvider } from '../lib/firebase';
 import { PWAInstallButton } from './PWAInstallButton';
+import { SiteFooter } from './SiteFooter';
 
 export const AuthScreen: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -64,7 +65,7 @@ export const AuthScreen: React.FC = () => {
                 className="h-full w-full object-cover"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-slate-900/65 via-slate-900/20 to-transparent" />
               <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <img
@@ -83,7 +84,7 @@ export const AuthScreen: React.FC = () => {
 
             <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
               <div>
-                <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl [text-wrap:balance]">
+                <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl text-balance">
                   Catat arus kas harian tanpa ribet, atur langkah menuju Financial Freedom.
                 </h1>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
@@ -160,7 +161,7 @@ export const AuthScreen: React.FC = () => {
               type="button"
               disabled={loading}
               onClick={() => void handleGoogleLogin()}
-              className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-3 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-600 disabled:opacity-60 cursor-pointer"
+              className="mt-6 flex min-h-12.5 w-full items-center justify-center gap-3 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-600 disabled:opacity-60 cursor-pointer"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
                 <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -195,6 +196,7 @@ export const AuthScreen: React.FC = () => {
           </div>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 };
