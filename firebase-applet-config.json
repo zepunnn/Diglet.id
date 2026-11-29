@@ -1,12 +1,12 @@
 {
-  "projectId": "inlaid-gearbox-p4cnq",
-  "appId": "1:922769395013:web:1e849daa0fe85d4ad3422c",
-  "apiKey": "AIzaSyAHbjEpAUtl96zIXwlBVrcC30pUyZO8N2k",
-  "authDomain": "inlaid-gearbox-p4cnq.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-b3a4e0b6-0b69-49d5-9493-80edabd9997d",
-  "storageBucket": "inlaid-gearbox-p4cnq.firebasestorage.app",
-  "messagingSenderId": "922769395013",
+  "projectId": "diglet-id",
+  "appId": "1:785711650754:web:d9dbef9e24b7476654285b",
+  "apiKey": "AIzaSyDRBb7Qe3tmmSPuH-WNs-zXB8JiiS_1CXc",
+  "authDomain": "diglet-id.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "diglet-id.firebasestorage.app",
+  "messagingSenderId": "785711650754",
   "measurementId": "",
-  "oAuthClientId": "922769395013-4k1691igmbjai8lrql403pt16668lohl.apps.googleusercontent.com",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
