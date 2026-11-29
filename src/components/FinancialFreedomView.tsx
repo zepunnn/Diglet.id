@@ -187,7 +187,7 @@ export const FinancialFreedomView: React.FC<FinancialFreedomViewProps> = ({
                 inputMode="numeric"
                 value={simIncomeInput}
                 onChange={(e) => setSimIncomeInput(e.target.value.replace(/[^0-9]/g, ''))}
-                className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-200 bg-sky-50/40 px-3.5 py-2 font-mono text-sm font-semibold text-slate-900 tabular-nums focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-500"
+                className="mt-1 min-h-10.5 w-full rounded-xl border border-slate-200 bg-sky-50/40 px-3.5 py-2 font-mono text-sm font-semibold text-slate-900 tabular-nums focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-500"
               />
             </div>
           )}
@@ -298,7 +298,7 @@ export const FinancialFreedomView: React.FC<FinancialFreedomViewProps> = ({
                 type="button"
                 disabled={saving || customTotal !== 100}
                 onClick={() => void handleSaveCustom()}
-                className="min-h-[40px] rounded-xl bg-sky-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-600 disabled:opacity-50 cursor-pointer"
+                className="min-h-10 rounded-xl bg-sky-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-sky-600 disabled:opacity-50 cursor-pointer"
               >
                 {saving ? 'Menyimpan...' : 'Simpan Rasio Custom'}
               </button>
@@ -328,7 +328,7 @@ export const FinancialFreedomView: React.FC<FinancialFreedomViewProps> = ({
                       const val = Math.max(0, Math.min(100, Number(e.target.value) || 0));
                       setCustomSplit((prev) => ({ ...prev, [key]: val }));
                     }}
-                    className="min-h-[40px] w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm font-semibold text-slate-900 tabular-nums focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-sky-500"
+                    className="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm font-semibold text-slate-900 tabular-nums focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-sky-500"
                   />
                   <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
                     %

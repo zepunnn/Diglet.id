@@ -151,7 +151,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             <button
               type="button"
               onClick={() => handleTypeSwitch('expense')}
-              className={`flex min-h-[42px] items-center justify-center gap-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`flex min-h-10.5 items-center justify-center gap-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 type === 'expense'
                   ? 'bg-white text-amber-700 shadow-xs dark:bg-slate-900 dark:text-amber-400'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -163,7 +163,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             <button
               type="button"
               onClick={() => handleTypeSwitch('income')}
-              className={`flex min-h-[42px] items-center justify-center gap-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+              className={`flex min-h-10.5 items-center justify-center gap-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 type === 'income'
                   ? 'bg-white text-sky-700 shadow-xs dark:bg-slate-900 dark:text-sky-300'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -200,7 +200,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               value={amountInput}
               onChange={(e) => setAmountInput(e.target.value.replace(/[^0-9]/g, ''))}
               placeholder="Contoh: 45000"
-              className="mt-1.5 min-h-[46px] w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3.5 py-2.5 font-mono text-base font-semibold text-slate-900 tabular-nums placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:bg-slate-800"
+              className="mt-1.5 min-h-11.5 w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3.5 py-2.5 font-mono text-base font-semibold text-slate-900 tabular-nums placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:bg-slate-800"
             />
             <div className="mt-2 flex flex-wrap gap-1.5">
               {QUICK_AMOUNTS.map((val) => (
@@ -229,7 +229,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                     key={cat.name}
                     type="button"
                     onClick={() => handleCategoryChange(cat.name)}
-                    className={`min-h-[40px] rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition-colors truncate cursor-pointer ${
+                    className={`min-h-10 rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition-colors truncate cursor-pointer ${
                       selected
                         ? 'border-sky-500 bg-sky-50 text-sky-900 font-semibold dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-200'
                         : 'border-slate-200 bg-white text-slate-600 hover:border-sky-200 hover:bg-sky-50/40 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800'
@@ -256,10 +256,10 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
               onChange={(e) => setNote(e.target.value)}
               placeholder={
                 type === 'income'
-                  ? 'Contoh: Gaji bulanan, proyek desain logo'
+                  ? 'Contoh: Kiriman bulanan orang tua, proyek desain freelance'
                   : 'Contoh: Makan siang ayam bakar, bayar WiFi kos, hobi rakit model'
               }
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:bg-slate-800"
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:bg-slate-800"
             />
             <p className="mt-1 text-right text-[11px] text-slate-400 dark:text-slate-500 font-mono tabular-nums">
               {note.length}/{BLUEPRINT_LIMITS.MAX_NOTE_LEN}
@@ -278,7 +278,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3.5 py-2 text-sm text-slate-900 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-sky-500 dark:focus:bg-slate-800"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3.5 py-2 text-sm text-slate-900 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-sky-500 dark:focus:bg-slate-800"
               />
             </div>
 
@@ -292,7 +292,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
                   id="tx-bucket"
                   value={ffBucket}
                   onChange={(e) => setFfBucket(e.target.value as FFBucket)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3 py-2 text-sm text-slate-900 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-500"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-slate-200 bg-sky-50/30 px-3 py-2 text-sm text-slate-900 focus:border-sky-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-500"
                 >
                   {(Object.keys(FF_BUCKET_META) as Array<keyof typeof FF_BUCKET_META>).map((key) => (
                     <option key={key} value={key}>
@@ -308,14 +308,14 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+              className="min-h-11 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[44px] flex-1 rounded-xl bg-sky-500 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-sky-600 disabled:opacity-60 sm:flex-none cursor-pointer"
+              className="min-h-11 flex-1 rounded-xl bg-sky-500 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-sky-600 disabled:opacity-60 sm:flex-none cursor-pointer"
             >
               {saving ? 'Menyimpan...' : editingTx ? 'Simpan Perubahan' : 'Simpan Catatan'}
             </button>

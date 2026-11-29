@@ -149,7 +149,7 @@ export const DonutBreakdownCard: React.FC<DonutBreakdownCardProps> = ({
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-8 text-center">
-              <span className="max-w-[92px] truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span className="max-w-23 truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 {activeItem ? activeItem.category : 'Total'}
               </span>
               <span className="mt-0.5 font-mono text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">

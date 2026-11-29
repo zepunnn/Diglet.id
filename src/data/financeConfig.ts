@@ -20,8 +20,8 @@ export const EXPENSE_CATEGORIES: CategoryMeta[] = [
 ];
 
 export const INCOME_CATEGORIES: CategoryMeta[] = [
-  { name: 'Gaji', defaultBucket: 'income', color: '#0284C7' },
-  { name: 'Freelance', defaultBucket: 'income', color: '#0EA5E9' },
+  { name: 'Kiriman Orang Tua', defaultBucket: 'income', color: '#0284C7' },
+  { name: 'Gaji / Freelance', defaultBucket: 'income', color: '#0EA5E9' },
   { name: 'Usaha / Jualan', defaultBucket: 'income', color: '#10B981' },
   { name: 'Bonus / THR', defaultBucket: 'income', color: '#F59E0B' },
   { name: 'Investasi / Dividen', defaultBucket: 'income', color: '#6366F1' },
@@ -144,7 +144,13 @@ export function resolveFFMethodMeta(methodId: FFMethodId): FFMethodDefinition {
 
 export function getCategoryColor(category: string, type: 'income' | 'expense'): string {
   const list = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
-  return list.find((c) => c.name === category)?.color || '#38BDF8';
+  const found = list.find((c) => c.name === category)?.color;
+  if (found) return found;
+  if (type === 'income') {
+    if (category === 'Gaji') return '#0284C7';
+    if (category === 'Freelance') return '#0EA5E9';
+  }
+  return '#38BDF8';
 }
 
 export function getDefaultBucketForCategory(category: string, type: 'income' | 'expense'): FFBucket {

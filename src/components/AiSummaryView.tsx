@@ -154,7 +154,7 @@ export const AiSummaryView: React.FC<AiSummaryViewProps> = ({
             type="button"
             disabled={generating}
             onClick={() => void handleGenerateSummary()}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-sky-600 disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-11.5 items-center justify-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-sky-600 disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {generating ? (
               <>
@@ -216,7 +216,7 @@ export const AiSummaryView: React.FC<AiSummaryViewProps> = ({
             </button>
           </div>
 
-          <h3 className="mt-5 font-display text-xl font-extrabold text-slate-900 dark:text-slate-100 [text-wrap:balance]">
+          <h3 className="mt-5 font-display text-xl font-extrabold text-slate-900 dark:text-slate-100 text-balance">
             {latestSummary.headline}
           </h3>
           <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
